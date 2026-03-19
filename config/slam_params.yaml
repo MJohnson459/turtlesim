@@ -1,0 +1,26 @@
+slam_toolbox:
+  ros__parameters:
+    use_sim_time: true
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+
+    # Tighten loop closure to reduce false jumps
+    loop_search_maximum_distance: 1.5       # default 10.0 — tightened to avoid cross-wall candidates
+    loop_match_minimum_response_fine: 0.65  # default 0.35 — raised to reject cross-wall false matches
+    loop_match_minimum_response_coarse: 0.45
+
+    # Motion thresholds before adding a new scan
+    minimum_travel_distance: 0.3
+    minimum_travel_heading: 0.3
+
+    # Scan buffering
+    scan_buffer_size: 10
+    scan_buffer_maximum_scan_distance: 10.0
+
+    # Map update
+    map_update_interval: 5.0
+    resolution: 0.05
+
+    # Debugging
+    debug_logging: true
